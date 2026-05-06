@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Credentials (NEVER commit this)
+#credentials.json
+
+# Logs
+captured_logs.csv
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db

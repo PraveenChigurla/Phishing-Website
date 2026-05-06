@@ -1,0 +1,427 @@
+/* ===== Reset & Base ===== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: -apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Fira Sans', Ubuntu, Oxygen, 'Oxygen Sans', Cantarell, 'Droid Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Lucida Grande', Helvetica, Arial, sans-serif;
+    background-color: #f3f2ef;
+    color: rgba(0, 0, 0, 0.9);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: inherit;
+}
+
+/* ===== Main Container ===== */
+.main-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px 0;
+    position: relative;
+}
+
+/* ===== Logo ===== */
+.logo-container {
+    position: absolute;
+    top: 24px;
+    left: 382px;
+}
+
+.linkedin-logo {
+    width: 120px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* ===== Heading ===== */
+.heading {
+    font-size: 32px;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.9);
+    margin-top: 32px;
+    margin-bottom: 24px;
+    text-align: center;
+    line-height: 1.25;
+}
+
+/* ===== Form Card ===== */
+.form-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08),
+        0 0 1px rgba(0, 0, 0, 0.1);
+    padding: 24px;
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 16px;
+}
+
+/* ===== Form Groups ===== */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(0, 0, 0, 0.6);
+    margin-bottom: 4px;
+    line-height: 1.33;
+}
+
+.form-input {
+    width: 100%;
+    padding: 8px 12px;
+    font-size: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.6);
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    font-family: inherit;
+    color: rgba(0, 0, 0, 0.9);
+    background: #fff;
+    height: 36px;
+}
+
+.form-input:hover {
+    border-color: rgba(0, 0, 0, 0.9);
+}
+
+.form-input:focus {
+    border-color: #0a66c2;
+    box-shadow: 0 0 0 1px #0a66c2;
+}
+
+/* ===== Password Field ===== */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-input {
+    padding-right: 60px;
+}
+
+.show-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    font-weight: 600;
+    color: #0a66c2;
+    padding: 4px 8px;
+    border-radius: 16px;
+    transition: background-color 0.15s ease;
+}
+
+.show-btn:hover {
+    background-color: #d0e8ff;
+}
+
+/* ===== Remember Me ===== */
+.remember-me {
+    margin-bottom: 16px;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    padding-left: 28px;
+    user-select: none;
+}
+
+.checkbox-container input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background-color: #fff;
+    border: 2px solid rgba(0, 0, 0, 0.6);
+    border-radius: 4px;
+    transition: all 0.15s ease;
+}
+
+.checkbox-container input:checked~.checkmark {
+    background-color: #0a66c2;
+    border-color: #0a66c2;
+}
+
+.checkbox-container input:checked~.checkmark::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.remember-text {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.9);
+    font-weight: 400;
+}
+
+/* ===== Agreement Text ===== */
+.agreement-text {
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.6);
+    text-align: center;
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.link-blue {
+    color: #0a66c2;
+    font-weight: 600;
+}
+
+.link-blue:hover {
+    text-decoration: underline;
+    color: #004182;
+}
+
+.link-blue-bold {
+    color: #0a66c2;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.link-blue-bold:hover {
+    text-decoration: underline;
+    color: #004182;
+}
+
+/* ===== Primary Button ===== */
+.btn-primary {
+    width: 100%;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    background-color: #0a66c2;
+    border: none;
+    border-radius: 28px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    line-height: 1.25;
+}
+
+.btn-primary:hover {
+    background-color: #004182;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary:active {
+    background-color: #00336b;
+}
+
+/* ===== Divider ===== */
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 16px 0;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: rgba(0, 0, 0, 0.18);
+}
+
+.divider-text {
+    padding: 0 12px;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.6);
+    white-space: nowrap;
+}
+
+/* ===== Social Buttons ===== */
+.social-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.btn-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.7);
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.35);
+    border-radius: 28px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    line-height: 1.25;
+}
+
+.btn-social:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.6);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.social-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+/* ===== Sign In Link ===== */
+.signin-link {
+    text-align: center;
+    font-size: 16px;
+    color: rgba(0, 0, 0, 0.6);
+}
+
+/* ===== Business Help ===== */
+.business-help {
+    text-align: center;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.6);
+    margin-top: 8px;
+    margin-bottom: 40px;
+}
+
+/* ===== Footer ===== */
+.footer {
+    background-color: #f3f2ef;
+    padding: 12px 24px 16px;
+    border-top: none;
+}
+
+.footer-content {
+    max-width: 1128px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 8px;
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 4px;
+}
+
+.footer-logo-img {
+    width: 56px;
+    height: 14px;
+    object-fit: contain;
+}
+
+.footer-copyright {
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.6);
+    margin-right: 4px;
+}
+
+.footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 12px;
+}
+
+.footer-nav a {
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.6);
+    font-weight: 500;
+    transition: color 0.15s ease;
+    white-space: nowrap;
+}
+
+.footer-nav a:hover {
+    color: #0a66c2;
+    text-decoration: underline;
+}
+
+.language-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.chevron {
+    width: 14px;
+    height: 14px;
+    color: rgba(0, 0, 0, 0.6);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+    .heading {
+        font-size: 24px;
+    }
+
+    .form-card {
+        box-shadow: none;
+        padding: 16px;
+    }
+
+    .main-container {
+        padding: 16px 12px 0;
+    }
+}
+
+@media (min-width: 768px) {
+    .main-container {
+        padding-top: 40px;
+    }
+
+    .heading {
+        font-size: 32px;
+    }
+}
