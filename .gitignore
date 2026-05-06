@@ -2,7 +2,7 @@
 node_modules/
 
 # Credentials (NEVER commit this)
-#credentials.json
+credentials.json
 
 # Logs
 captured_logs.csv
