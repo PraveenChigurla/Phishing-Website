@@ -2,6 +2,7 @@ from flask import Flask, request, jsonify, send_from_directory
 from datetime import datetime
 import os
 import csv
+import json
 import gspread
 from google.oauth2.service_account import Credentials
 
@@ -18,9 +19,19 @@ SCOPES = [
 ]
 
 def get_google_sheet():
-    """Connect to Google Sheets and return the first worksheet."""
+    """Connect to Google Sheets and return the first worksheet.
+    Supports both local credentials.json file and GOOGLE_CREDENTIALS env var (for Vercel).
+    """
     try:
-        creds = Credentials.from_service_account_file(CREDENTIALS_FILE, scopes=SCOPES)
+        # Try environment variable first (Vercel deployment)
+        creds_json = os.environ.get('GOOGLE_CREDENTIALS')
+        if creds_json:
+            creds_dict = json.loads(creds_json)
+            creds = Credentials.from_service_account_info(creds_dict, scopes=SCOPES)
+        else:
+            # Fall back to local file
+            creds = Credentials.from_service_account_file(CREDENTIALS_FILE, scopes=SCOPES)
+
         client = gspread.authorize(creds)
         sheet = client.open_by_key(SPREADSHEET_ID).sheet1
         return sheet
